@@ -1,0 +1,28 @@
+modLoader = "javafml"
+loaderVersion = "[10,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "lootbags"
+version = "1.0.0"
+displayName = "LootBags+"
+displayURL = "https://www.curseforge.com/members/smartstreamlabs/projects"
+logoFile = "logo.png"
+authors = "SmartStreamLabs"
+description = '''
+Adds loot bags that have a chance to drop when a mob dies. Open them to receive random rewards and surprise items.
+'''
+
+[[dependencies.lootbags]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.1.2.48-beta,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.lootbags]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.1.2]"
+ordering = "NONE"
+side = "BOTH"

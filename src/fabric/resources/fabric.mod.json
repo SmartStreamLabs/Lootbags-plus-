@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "lootbags",
+  "version": "${version}",
+  "name": "LootBags+",
+  "description": "Adds loot bags that have a chance to drop when a mob dies. Open them to receive random rewards and surprise items.",
+  "authors": [
+    "SmartStreamLabs"
+  ],
+  "contact": {
+    "homepage": "https://www.curseforge.com/members/smartstreamlabs/projects",
+    "sources": ""
+  },
+  "license": "All Rights Reserved",
+  "icon": "logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "lootbags.fabric.LootbagsFabric"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=${fabric_loader_version}",
+    "minecraft": "${minecraft_version}",
+    "java": ">=17",
+    "fabric-api": ">=${fabric_api_version}"
+  }
+}

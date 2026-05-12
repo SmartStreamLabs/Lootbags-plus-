@@ -1,0 +1,41 @@
+plugins {
+    id 'fabric-loom' version "${fabric_loom_version}"
+}
+
+base {
+    archivesName = "${mod_id}-fabric-${minecraft_version}"
+}
+
+loom {
+    splitEnvironmentSourceSets()
+}
+
+sourceSets {
+    main {
+        java.srcDirs = ['../../src/common/java', '../../src/fabric/java']
+        resources.srcDirs = ['../../src/common/resources', '../../src/fabric/resources']
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+}
+
+tasks.withType(ProcessResources).configureEach {
+    inputs.property 'version', project.version
+    inputs.property 'minecraft_version', minecraft_version
+    inputs.property 'fabric_loader_version', fabric_loader_version
+    inputs.property 'fabric_api_version', fabric_api_version
+
+    filesMatching('fabric.mod.json') {
+        expand(
+                version: project.version,
+                minecraft_version: minecraft_version,
+                fabric_loader_version: fabric_loader_version,
+                fabric_api_version: fabric_api_version
+        )
+    }
+}
